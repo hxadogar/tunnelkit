@@ -1,0 +1,5 @@
+name: app-1
+control_addr: 127.0.0.1:7000
+data_addr: 127.0.0.1:9000
+target_addr: 127.0.0.1:8080
+token: demo-token

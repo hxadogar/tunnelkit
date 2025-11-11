@@ -1,0 +1,4 @@
+control_addr: 0.0.0.0:7000
+public_addr: 0.0.0.0:8000
+data_addr: 0.0.0.0:9000
+token: demo-token
