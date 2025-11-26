@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"net"
+	"time"
 
 	"github.com/hxadogar/tunnelkit/bridge"
 	"github.com/hxadogar/tunnelkit/config"
@@ -29,6 +30,7 @@ func Run(cfg config.ClientConfig) error {
 	if reply.Command != "OK" {
 		return fmt.Errorf("register failed")
 	}
+	startHeartbeat(controlConn)
 
 	for {
 		message, err := protocol.Read(reader)
@@ -45,6 +47,16 @@ func Run(cfg config.ClientConfig) error {
 		case "PONG":
 		}
 	}
+}
+
+func startHeartbeat(conn net.Conn) {
+	ticker := time.NewTicker(20 * time.Second)
+	go func() {
+		defer ticker.Stop()
+		for range ticker.C {
+			_ = protocol.Write(conn, "PING")
+		}
+	}()
 }
 
 func connectSession(cfg config.ClientConfig, sessionID string) error {

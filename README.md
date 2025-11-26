@@ -9,6 +9,7 @@ A small reverse TCP tunnel and port forwarder written in Go.
 - Reverse TCP tunnel with separate control and data channels
 - Single exposed backend per server instance
 - Token check for client registration and data attachment
+- Control-channel heartbeat to keep long-lived agent sessions active
 - Minimal YAML config parser with sample configs
 - Clean line-based control protocol
 - Pure Go, stdlib-first implementation
